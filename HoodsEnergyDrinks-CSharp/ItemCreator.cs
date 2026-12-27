@@ -3,6 +3,7 @@ using SPTarkov.Server.Core.Models.Eft.Common.Tables;
 using SPTarkov.Server.Core.Models.Enums;
 using SPTarkov.Server.Core.Models.Spt.Mod;
 using SPTarkov.Server.Core.Models.Spt.Tables;
+using SPTarkov.Server.Core.Models.Spt.Tables.Globals;
 using SPTarkov.Server.Core.Services.Modding.Custom;
 using System.Reflection;
 namespace HoodsEnergyDrinks_CSharp;
@@ -36,7 +37,7 @@ class ItemCreator
             }
             else 
             {
-                globalTable.Configuration.Health.Effects.Stimulator.Buffs[name] = config.drinks[name].buff_effect_enable ? currentBuff : [];
+                globalTable.Configuration.Health.Effects.Stimulator.Buffs[name] = config.drinks[name].buff_effect_enable ? (List<StimulatorBuff>)currentBuff : [];
             }
 
 
@@ -120,7 +121,7 @@ class ItemCreator
         return effectsHealth;
     }
 
-    public List<Buff> removeEnergyHydration(EnergyDrinkBuffs buffInfo, string name) 
+    public List<StimulatorBuff> removeEnergyHydration(EnergyDrinkBuffs buffInfo, string name) 
     {
         buffInfo.buffs.TryGetValue(name, out var buff);
         var list = buff.ToList();
